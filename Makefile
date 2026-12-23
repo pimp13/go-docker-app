@@ -17,3 +17,6 @@ test:
 
 run-script:
 	go run cmd/ss/main.go
+
+dev:
+	air -c .air.toml

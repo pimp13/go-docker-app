@@ -45,7 +45,6 @@ services:
     networks:
       - backend
 
-
   # -------------------------
   # PostgreSQL
   # -------------------------
@@ -79,7 +78,6 @@ services:
     networks:
       - backend
 
-
   # -------------------------
   # pgAdmin
   # -------------------------
@@ -96,7 +94,7 @@ services:
       # Local-dev CSRF/cookie fixes (pgAdmin treats these as Python literals)
       PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: "False"
       PGADMIN_CONFIG_WTF_CSRF_ENABLED: "False"
-      PGADMIN_CONFIG_SESSION_COOKIE_SAMESITE: "\"Lax\""
+      PGADMIN_CONFIG_SESSION_COOKIE_SAMESITE: '"Lax"'
       PGADMIN_CONFIG_SESSION_COOKIE_SECURE: "False"
 
     ports:
@@ -112,11 +110,9 @@ services:
     networks:
       - backend
 
-
 networks:
   backend:
     driver: bridge
-
 
 volumes:
   postgres_data:

@@ -154,4 +154,3 @@ func writeCommentError(ctx *echo.Context, err error) error {
 		return response.InternalServerError(ctx, err)
 	}
 }
-

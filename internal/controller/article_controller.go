@@ -93,6 +93,14 @@ func (c *ArticleController) GetPublishedArticles(ctx *echo.Context) error {
 		return response.BadRequest(ctx, err)
 	}
 
+	// fmt.Println("----------------------")
+ 
+	// for _, cookie := range ctx.Cookies() {
+	//   fmt.Printf("Key: %s\n", cookie.Name)
+	//   fmt.Printf("Value: %s\n", cookie.Value)
+	// 	fmt.Println("----------------------")
+	// }
+
 	result, err := c.articleService.GetPublishedArticles(query)
 	if err != nil {
 		return writeArticleError(ctx, err)

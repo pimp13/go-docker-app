@@ -1,6 +1,10 @@
 module test
 
+<<<<<<< HEAD
 go 1.27.5
+=======
+go 1.26.4
+>>>>>>> 0f906a5f534083778875571ae436245b9b2b7d96
 
 require (
 	github.com/go-playground/validator/v10 v10.30.5

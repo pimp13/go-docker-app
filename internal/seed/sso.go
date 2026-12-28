@@ -54,31 +54,31 @@ func SetupSSO(db *gorm.DB, cfg config.SSOConfig) error {
 		return fmt.Errorf("seed sso client: %w", err)
 	}
 
-	uris2, err := sso.EncodeRedirectURIs([]string{"http://localhost:3000/api/sso/callback"})
-	if err != nil {
-		return err
-	}
-	if err := db.Clauses(clause.OnConflict{
-		Columns: []clause.Column{{Name: "client_id"}},
-		DoUpdates: clause.AssignmentColumns([]string{
-			"client_secret_hash",
-			"name",
-			"redirect_uris",
-			"is_active",
-			"require_pkce",
-			"updated_at",
-		}),
-	}).Create(&model.SSOClient{
-		ID:               uuid.New(),
-		ClientID:         "fastify-sso-exercise",
-		ClientSecretHash: sso.HashClientSecret("fastify-sso-exercise"),
-		Name:             "Fastify SSO Exercise",
-		RedirectURIs:     uris2,
-		IsActive:         true,
-		RequirePKCE:      cfg.DefaultClientRequirePKCE,
-	}).Error; err != nil {
-		return fmt.Errorf("seed sso client: %w", err)
-	}
+	// uris2, err := sso.EncodeRedirectURIs([]string{"http://localhost:3000/api/sso/callback"})
+	// if err != nil {
+	// 	return err
+	// }
+	// if err := db.Clauses(clause.OnConflict{
+	// 	Columns: []clause.Column{{Name: "client_id"}},
+	// 	DoUpdates: clause.AssignmentColumns([]string{
+	// 		"client_secret_hash",
+	// 		"name",
+	// 		"redirect_uris",
+	// 		"is_active",
+	// 		"require_pkce",
+	// 		"updated_at",
+	// 	}),
+	// }).Create(&model.SSOClient{
+	// 	ID:               uuid.New(),
+	// 	ClientID:         "fastify-sso-exercise",
+	// 	ClientSecretHash: sso.HashClientSecret("fastify-sso-exercise"),
+	// 	Name:             "Fastify SSO Exercise",
+	// 	RedirectURIs:     uris2,
+	// 	IsActive:         true,
+	// 	RequirePKCE:      cfg.DefaultClientRequirePKCE,
+	// }).Error; err != nil {
+	// 	return fmt.Errorf("seed sso client: %w", err)
+	// }
 
 	return nil
 }

@@ -110,6 +110,44 @@ services:
     networks:
       - backend
 
+  # -------------------------
+  # Redis
+  # -------------------------
+  redis:
+    image: redis:latest
+
+    container_name: go_redis
+
+    restart: unless-stopped
+
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+
+    volumes:
+      - redis_data:/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - redis-cli -a "$$REDIS_PASSWORD" ping | grep PONG
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+
+    networks:
+      - backend
+
 networks:
   backend:
     driver: bridge
@@ -119,3 +157,4 @@ volumes:
   pgadmin_data:
   go_mod_cache:
   go_build_cache:
+  redis_data:
